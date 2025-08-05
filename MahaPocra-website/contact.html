@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography,aspect-ratio,line-clamp,container-queries"></script>
+  
+   <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#009444',
+                        secondary: '#FFCD1E',
+                        lightGreen: '#96CA2D',
+                        lightBrown: '#F8F6F1'
+                       
+                    },
+                    screens: {
+                        'xs': '360px',
+                        '1xl': '1366px',
+                        '3xl': '1920px',
+
+                    },
+
+                    backgroundImage: {
+                        'hero': "url('images/hero-bg.png')",
+
+                    },
+
+                }
+            }
+        }
+
+    </script>
+
+      
+      <style>
+          @import url('https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@100;300;400;500;700;800;900&display=swap');
+          @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+          
+          
+          body {
+            font-family: "Montserrat", sans-serif;
+            font-optical-sizing: auto;
+            font-style: normal;
+            color: #374151;
+            font-size: 16px;
+        }
+          
+          
+          .secondary-font {
+            font-family: "M PLUS Rounded 1c", sans-serif;
+            font-style: normal !important;
+            
+
+        }
+          
+     .fade-slide {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      z-index: 0;
+      transition: opacity 1s ease-in-out;
+    }
+    .fade-slide.active {
+      opacity: 1;
+      z-index: 10;
+    } 
+          
+     #carousel-inner {
+      scroll-snap-type: x mandatory;
+    }
+    #carousel-inner > div {
+      scroll-snap-align: start;
+    }
+    .scrollbar-hide::-webkit-scrollbar {
+      display: none;
+    }
+    .scrollbar-hide {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @media (max-width: 768px) {
+      .carousel-btn {
+        opacity: 1;
+        
+      }
+    }  
+          
+          
+      </style>
+      
+      
+      
+      
+  </head>
+    
+  <body class="h-screen">
+   <div class="w-full flex h-full flex-col justify-between">
+      <div class="w-full">
+     <div class="max-w-[1366px] mx-auto relative">
+         <img src="images/floral-bg3.png" class="w-[200px] hidden lg:block absolute top-[-45px] right-[5rem] -rotate-45 z-0">
+     <div class="flex items-start md:items-center justify-between py-4 px-6 2xl:px-0">
+         
+         <div class="flex md:items-center gap-x-5">
+             <img alt="POCRA" class="w-14 md:w-20 flex-none mb-auto md:my-auto " title="POCRA" src="images/pocra.png">
+         <div>
+             <p class="secondary-font text-primary font-bold text-lg md:text-2xl uppercase">Nanaji Deshmukh Krishi Sanjivani Prakalp</p>
+             <span class="text-xs md:text-sm">( Project of Government of Maharashtra in Partnership with the World Bank )</span>
+         </div>
+         </div>
+         
+         <div class="flex flex-none gap-x-2.5 mt-0">
+             <img class="w-12 h-12 md:w-16 md:h-16" src="images/mudra.png" />
+             <img class="w-12 h-12 md:w-16 md:h-16" src="images/krishi-vibhag.png" />
+         </div>
+         
+        
+         
+     </div>
+
+    </div>
+          
+          
+      <div class="bg-primary w-full h-10 border-b-2 border-black border-opacity-10 px-6 2xl:px-0">
+          <div class="flex justify-between max-w-[1366px] mx-auto">
+           <nav class="text-white">
+  <div class="container lg:flex items-center ">
+    
+    <div class="flex items-center justify-between lg:w-auto w-full">
+     
+
+      <!-- mobile menu icon -->
+      <div class="lg:hidden flex items-center mt-2">
+        <button type="button" class="mobile-menu-button">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25H12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="hidden relative px-2 lg:px-0 py-2 lg:py-0 top-[12px] w-72 lg:w-auto lg:top-[2px] bg-primary shadow-xl lg:shadow-none rounded-lg lg:rounded-none lg:bg-transparent lg:flex lg:flex-row flex-col items-center justify-start lg:space-x-1 pb-3 z-50 lg:pb-0 navigation-menu">
+      <a href="#" class="py-2 px-3 block text-sm hover:opacity-90 font-medium">Home</a>
+        
+      <!-- Dropdown menu -->
+      <!-- parent <li> now gets group so we can use group‑hover -->
+<span class="relative group">
+  <!-- the same button works for both mobile & desktop -->
+  <button
+    class="dropdown-toggle flex items-center gap-2 py-2 px-3 block text-sm hover:opacity-90 cursor-pointer font-medium"
+  >
+    About Us
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-3 fill-current text-secondary" viewBox="0 0 30 18" fill="none">
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M16.7677 16.7678C15.7915 17.744 14.2085 17.744 13.2323 16.7678L0.732225 4.26778C-0.244075 3.29145 -0.244075 1.70855 0.732225 0.732225C1.70855 -0.244075 3.29145 -0.244075 4.26777 0.732225L15 11.4645L25.7323 0.732225C26.7085 -0.244075 28.2915 -0.244075 29.2677 0.732225C30.244 1.70855 30.244 3.29145 29.2677 4.26778L16.7677 16.7678Z" fill="fillCurrent"/>
+</svg>
+  </button>
+
+  <!-- dropdown -->
+  <ul
+    class="dropdown-menu text-gray-700 relative lg:absolute lg:z-20 left-2 lg:left-0 py-2 w-64 rounded-lg lg:rounded-none bg-white/90 lg:bg-black shadow hidden
+           group-hover:block               /* ← shows on hover for ≥1024 px */
+           lg:group-hover:animate-fadeIn    /* optional smoothness */
+           lg:transition-all lg:duration-200 lg:ease-out"
+  >
+    <li><a href="#" class="block px-4 py-2 hover:bg-white/10 text-sm text-primary lg:text-white hover:opacity-90">About NDKSP</a></li>
+    <li><a href="#" class="block px-4 py-2 hover:bg-white/10 text-sm text-primary lg:text-white hover:opacity-90">Project Structure</a></li>
+      <li><a href="#" class="block px-4 py-2 hover:bg-white/10 text-sm text-primary lg:text-white hover:opacity-90">Project Steering Committee</a></li>
+  </ul>
+</span>
+        <span class="relative group">
+  <!-- the same button works for both mobile & desktop -->
+  <button
+    class="dropdown-toggle flex items-center gap-2 py-2 px-3 block text-sm hover:opacity-90 cursor-pointer font-medium"
+  >
+    Project Info
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-3 fill-current text-secondary" viewBox="0 0 30 18" fill="none">
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M16.7677 16.7678C15.7915 17.744 14.2085 17.744 13.2323 16.7678L0.732225 4.26778C-0.244075 3.29145 -0.244075 1.70855 0.732225 0.732225C1.70855 -0.244075 3.29145 -0.244075 4.26777 0.732225L15 11.4645L25.7323 0.732225C26.7085 -0.244075 28.2915 -0.244075 29.2677 0.732225C30.244 1.70855 30.244 3.29145 29.2677 4.26778L16.7677 16.7678Z" fill="fillCurrent"/>
+</svg>
+  </button>
+
+  <!-- dropdown -->
+  <ul
+    class="dropdown-menu text-gray-700 relative lg:absolute lg:z-20 left-2 lg:left-0 py-2 w-64 rounded-lg lg:rounded-none bg-white/90 lg:bg-black shadow hidden
+           group-hover:block               /* ← shows on hover for ≥1024 px */
+           lg:group-hover:animate-fadeIn    /* optional smoothness */
+           lg:transition-all lg:duration-200 lg:ease-out"
+  >
+    <li><a href="#" class="block px-4 py-2 hover:bg-white/10 text-sm text-primary lg:text-white hover:opacity-90 capitalize">Project Dashboard</a></li>
+    <li><a href="#" class="block px-4 py-2 hover:bg-white/10 text-sm text-primary lg:text-white hover:opacity-90 capitalize">documents</a></li>
+      <li><a href="#" class="block px-4 py-2 hover:bg-white/10 text-sm text-primary lg:text-white hover:opacity-90 capitalize">Project decisions</a></li>
+      <li><a href="#" class="block px-4 py-2 hover:bg-white/10 text-sm text-primary lg:text-white hover:opacity-90 capitalize">village profile</a></li>
+      <li><a href="#" class="block px-4 py-2 hover:bg-white/10 text-sm text-primary lg:text-white hover:opacity-90 capitalize">useful links</a></li>
+      <li><a href="#" class="block px-4 py-2 hover:bg-white/10 text-sm text-primary lg:text-white hover:opacity-90 capitalize">gis dashboard</a></li>
+      <li><a href="#" class="block px-4 py-2 hover:bg-white/10 text-sm text-primary lg:text-white hover:opacity-90 capitalize">user manual</a></li>
+      <li><a href="#" class="block px-4 py-2 hover:bg-white/10 text-sm text-primary lg:text-white hover:opacity-90 capitalize">Faqs</a></li>
+  </ul>
+</span>
+        
+        <span class="relative group">
+  <!-- the same button works for both mobile & desktop -->
+  <button
+    class="dropdown-toggle flex items-center gap-2 py-2 px-3 block text-sm hover:opacity-90 cursor-pointer font-medium"
+  >
+    Phase 1 Info
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-3 fill-current text-secondary" viewBox="0 0 30 18" fill="none">
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M16.7677 16.7678C15.7915 17.744 14.2085 17.744 13.2323 16.7678L0.732225 4.26778C-0.244075 3.29145 -0.244075 1.70855 0.732225 0.732225C1.70855 -0.244075 3.29145 -0.244075 4.26777 0.732225L15 11.4645L25.7323 0.732225C26.7085 -0.244075 28.2915 -0.244075 29.2677 0.732225C30.244 1.70855 30.244 3.29145 29.2677 4.26778L16.7677 16.7678Z" fill="fillCurrent"/>
+</svg>
+  </button>
+
+  <!-- dropdown -->
+  <ul
+    class="dropdown-menu text-gray-700 relative lg:absolute lg:z-20 left-2 lg:left-0 py-2 w-64 rounded-lg lg:rounded-none bg-white/90 lg:bg-black shadow hidden
+           group-hover:block               /* ← shows on hover for ≥1024 px */
+           lg:group-hover:animate-fadeIn    /* optional smoothness */
+           lg:transition-all lg:duration-200 lg:ease-out"
+  >
+    <li><a href="#" class="block px-4 py-2 hover:bg-white/10 text-sm text-primary lg:text-white hover:opacity-90 capitalize">Project Dashboard</a></li>
+    <li><a href="#" class="block px-4 py-2 hover:bg-white/10 text-sm text-primary lg:text-white hover:opacity-90 capitalize">project map</a></li>
+      <li><a href="#" class="block px-4 py-2 hover:bg-white/10 text-sm text-primary lg:text-white hover:opacity-90 capitalize">Project decisions</a></li>
+      <li><a href="#" class="block px-4 py-2 hover:bg-white/10 text-sm text-primary lg:text-white hover:opacity-90 capitalize">guidelines</a></li>
+      <li><a href="#" class="block px-4 py-2 hover:bg-white/10 text-sm text-primary lg:text-white hover:opacity-90 capitalize">tenders & advertisements</a></li>
+     
+  </ul>
+</span>
+        
+     <a href="#" class="py-2 px-3 block text-sm hover:opacity-90 font-medium">Gallery</a>
+        <a href="#" class="py-2 px-3 block text-sm hover:opacity-90 font-medium">Contact</a>
+      
+    </div>
+  </div>
+</nav>  
+              <div class="mt-2">
+                  <span class="capitalize flex items-center gap-x-2 text-sm text-white"><svg xmlns="http://www.w3.org/2000/svg" width="23" height="22" viewBox="0 0 23 22" fill="none">
+  <rect x="1.5" y="0.75" width="20.5" height="20.5" rx="10.25" stroke="#FFCD1E" stroke-width="1.5"></rect>
+  <path d="M13.6584 11.9158L13.4272 12.0882C13.4272 12.0882 12.8778 12.4979 11.3781 11.3795C9.8785 10.2612 10.4279 9.85144 10.4279 9.85144L10.5735 9.74289C10.9321 9.47549 10.9659 9.04617 10.653 8.73276L10.0131 8.09163C9.62584 7.70372 8.87763 7.65247 8.43381 7.98344L7.63724 8.57748C7.41718 8.74159 7.26971 8.95432 7.2876 9.19032C7.33335 9.79407 7.69757 11.0931 9.72992 12.6087C11.8851 14.2159 13.9074 14.2798 14.7343 14.222C14.9959 14.2037 15.2234 14.1038 15.4067 13.9671L16.1276 13.4295C16.6143 13.0665 16.477 12.4444 15.8544 12.1905L14.8848 11.7952C14.476 11.6286 13.9779 11.6775 13.6584 11.9158Z" fill="#FFCD1E"></path>
+</svg>022-22163352</span>
+              </div>
+
+          </div>
+          
+          </div>
+          
+          
+         <div class="w-full bg-[#604A33] h-[250px]">
+             <div class="max-w-[1336px] mx-auto flex justify-between">
+             <div class="mt-12 px-6 2xl:px-0">
+                 <h2 class="text-white text-3xl font-semibold">Lets Get in touch</h2>
+             <p class="text-white opacity-80 mt-2">We’d love to hear from you — reach out with questions, feedback, or just to say hello.</p>
+                 <ul class="flex gap-x-4 text-white leading-[2] mt-4 text-sm">
+                      
+                      <li class="capitalize whitespace-nowrap"><span class="text-secondary">helpline</span> : 9355056066</li>
+                     <li class="whitespace-nowrap"><span class="block flex items-center gap-x-2 text-white"><svg xmlns="http://www.w3.org/2000/svg" class="w-5" viewBox="0 0 23 18" fill="none">
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M21.375 14.5C21.375 14.6396 21.3482 14.7716 21.3097 14.8974L15.1875 8.3125L21.375 3.5V14.5ZM3.19475 15.8379L9.39874 9.22687L11.75 11.0041L13.9995 9.21587L20.3053 15.8379C20.2069 15.8606 3.29306 15.8606 3.19475 15.8379ZM2.125 14.5V3.5L8.3125 8.3125L2.19031 14.8974C2.15181 14.7716 2.125 14.6396 2.125 14.5ZM20.6875 2.125L11.75 9L2.8125 2.125H20.6875ZM20 0.75H3.5C1.98131 0.75 0.75 1.98131 0.75 3.5V14.5C0.75 16.0187 1.98131 17.25 3.5 17.25H20C21.5187 17.25 22.75 16.0187 22.75 14.5V3.5C22.75 1.98131 21.5187 0.75 20 0.75Z" fill="#FFCD1E"></path>
+</svg>pmu@mahapocra.gov.in</span></li>
+                      
+                  </ul>
+             </div>
+                  <img src="images/contact1.png" class="hidden lg:block"   />
+         </div>
+          </div>
+          
+          <div class="w-full bg-white pb-14">
+              <div class="max-w-[1336px] mx-auto ">
+                  <div class="w-full flex flex-col md:flex-row justify-between gap-x-12 px-6 2xl:px-0">
+                      <div class="shadow-xl md:w-[400px] xl:w-1/3 top-[-53px] relative bg-white rounded-xl p-8">
+                          <h2 class="text-xl font-semibold border-b mb-5 pb-2">Contact Us</h2>
+                      <div class="grid grid-cols-1">
+                          
+                           
+                          
+                          
+                          <div>
+    <label class="block w-full montserratFont font-medium text-gray-700 text-sm">
+        Name 
+    </label>
+    <input
+        type="text"
+        value=""
+        class="h-9 w-full mt-2 rounded-lg text-sm focus:ring-0 border-[1px] border-gray-300 px-2.5 drop-shadow-sm focus:border-primary focus:border-2 text-700"
+    >
+</div>
+                          
+       <div class="mt-5">
+    <label class="block w-full montserratFont font-medium text-gray-700 text-sm">
+        Subject 
+    </label>
+
+    <select class="block mt-2 h-9 w-full rounded-lg border-0 py-2 text-gray-700 shadow-sm ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-primary text-sm">
+        <option>Grievance</option>
+        <option>Feeback</option>
+    </select>
+</div>
+                          
+       <div class="mt-5">
+    <label class="block w-full montserratFont font-medium text-gray-700 text-sm">
+        Comments 
+    </label>
+
+     <textarea rows="5" class="block mt-2 w-full rounded-lg border-0 py-2 text-gray-700 shadow-sm ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-primary text-sm" >
+     </textarea>      
+</div>
+                          
+                          
+         <button id="openModalButton" class="ml-auto font-medium mt-8 text-white bg-primary hover:bg-lightGreen hover:bg-opacity-50 border border-primary px-6 py-2 text-sm rounded-lg flex items-center gap-x-2 hover:bg-opacity-90 transition-all whitespace-nowrap">
+    Send
+</button>
+                 
+                   
+                          
+                   
+
+                      </div>
+                  </div>
+                  <div class="md:w-3/4 pt-12 ">
+                     <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3774.3802144098936!2d72.8179138!3d18.9145575!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7d1fc6f216b13%3A0x3b9ee83c3f63bba!2sPOCRA%20-%20Nanaji%20Deshmukh%20Krushi%20Sanjivani%20Prakalp!5e0!3m2!1sen!2sin!4v1750403236894!5m2!1sen!2sin" class="w-full h-[400px]"  style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                  </div>
+                  </div>
+              </div>
+          </div>
+          
+          
+          
+         
+        
+      </div>
+      <div class="w-full bg-primary relative py-12" style="background-image: url(images/footer-bg.png); background-size: cover; background-position: bottom center">
+          <img class="w-full absolute top-[-1px] md:top-[-1px] lg:top-[-2px] xl:top-[-2px] 1xl:top-[-2px] 2xl:top-[-2px] 3xl:top-[-3px] left-0 right-0 m-auto" src="images/shredded-bottom.png" />
+          
+          <div class="max-w-[1336px] mx-auto ">
+              <div class="grid grid-cols-12 gap-x-0 lg:gap-x-10 xl:gap-x-20 px-6 2xl:px-0">
+             
+              <div class="flex gap-x-10 col-span-12 md:col-span-2 lg:col-span-4">
+                  <img class="w-20 h-20" src="images/pocra.png" title="POCRA" />
+                  <div class="hidden lg:block">
+                      <h2 class="capitalize font-semibold text-secondary mb-2">about us</h2>
+                  <p class="text-white">Sed finibus vel leo sed faucibus. Morbi commodo leo orci, in faucibus neque viverra eu. Sed ornare dolor justo, Morbi commodo leo orci, in faucibus </p>
+                  </div>
+              </div>
+              <div class="col-span-12 md:col-span-2 mt-5 md:mt-0">
+                  <h2 class="capitalize font-semibold text-secondary mb-2">Useful Links</h2>
+                  <ul class="text-white leading-[2]">
+                      <li class="capitalize"><a href="" class="hover:underline">About Us</a></li>
+                      <li class="capitalize"><a href="" class="hover:underline">Project Info</a></li>
+                      <li class="capitalize"><a href="" class="hover:underline">phase 1 Info</a></li>
+                      <li class="capitalize"><a href="" class="hover:underline">gallery</a></li>
+                      <li class="capitalize"><a href="" class="hover:underline">contact</a></li>
+                  </ul>
+              </div>
+              <div class="col-span-12 md:col-span-5 lg:col-span-4">
+                  <h2 class="capitalize font-semibold text-secondary mb-2">Get in touch</h2>
+                  <p class="text-white mb-2">Nanaji Deshmukh Krishi Sanjeevani Project (PoCRA),
+30 A/B, Arcade, World Trade Centre,
+Cuffe Parade,
+Mumbai 400005.</p>
+                  <ul class="flex gap-x-4 text-white leading-[2] mb-3">
+                      <li class="capitalize flex items-center gap-x-2"><svg xmlns="http://www.w3.org/2000/svg" width="23" height="22" viewBox="0 0 23 22" fill="none">
+  <rect x="1.5" y="0.75" width="20.5" height="20.5" rx="10.25" stroke="#FFCD1E" stroke-width="1.5"/>
+  <path d="M13.6584 11.9158L13.4272 12.0882C13.4272 12.0882 12.8778 12.4979 11.3781 11.3795C9.8785 10.2612 10.4279 9.85144 10.4279 9.85144L10.5735 9.74289C10.9321 9.47549 10.9659 9.04617 10.653 8.73276L10.0131 8.09163C9.62584 7.70372 8.87763 7.65247 8.43381 7.98344L7.63724 8.57748C7.41718 8.74159 7.26971 8.95432 7.2876 9.19032C7.33335 9.79407 7.69757 11.0931 9.72992 12.6087C11.8851 14.2159 13.9074 14.2798 14.7343 14.222C14.9959 14.2037 15.2234 14.1038 15.4067 13.9671L16.1276 13.4295C16.6143 13.0665 16.477 12.4444 15.8544 12.1905L14.8848 11.7952C14.476 11.6286 13.9779 11.6775 13.6584 11.9158Z" fill="#FFCD1E"/>
+</svg>022-22163352</li>
+                      <li class="capitalize "><span class="text-secondary">helpline</span> : 9355056066</li>
+                      
+                  </ul>
+                  <span class="block flex items-center gap-x-2 text-white"><svg xmlns="http://www.w3.org/2000/svg" width="23" height="18" viewBox="0 0 23 18" fill="none">
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M21.375 14.5C21.375 14.6396 21.3482 14.7716 21.3097 14.8974L15.1875 8.3125L21.375 3.5V14.5ZM3.19475 15.8379L9.39874 9.22687L11.75 11.0041L13.9995 9.21587L20.3053 15.8379C20.2069 15.8606 3.29306 15.8606 3.19475 15.8379ZM2.125 14.5V3.5L8.3125 8.3125L2.19031 14.8974C2.15181 14.7716 2.125 14.6396 2.125 14.5ZM20.6875 2.125L11.75 9L2.8125 2.125H20.6875ZM20 0.75H3.5C1.98131 0.75 0.75 1.98131 0.75 3.5V14.5C0.75 16.0187 1.98131 17.25 3.5 17.25H20C21.5187 17.25 22.75 16.0187 22.75 14.5V3.5C22.75 1.98131 21.5187 0.75 20 0.75Z" fill="#FFCD1E"/>
+</svg>pmu@mahapocra.gov.in</span>
+              </div>
+              
+              <div class="col-span-12 md:col-span-3 lg:col-span-2 flex flex-col gap-y-10 mt-5 md:mt-0">
+                  <div class="flex justify-start md:justify-end gap-x-5">
+             <img class="w-16 h-16" src="images/mudra.png">
+             <img class="w-16 h-16" src="images/krishi-vibhag.png">
+         </div>
+                  <div class="flex justify-start md:justify-end gap-x-5">
+                      <span title="Facebook">
+                          <svg xmlns="http://www.w3.org/2000/svg" class="cursor-pointer hover:opacity-90" class="cursor-pointer hover:opacity-90" width="21" height="20" viewBox="0 0 21 20" fill="none">
+  <path d="M10.5 0C4.9772 0 0.5 4.4772 0.5 10C0.5 14.6896 3.7288 18.6248 8.0844 19.7056V13.056H6.0224V10H8.0844V8.6832C8.0844 5.2796 9.6248 3.702 12.9664 3.702C13.6 3.702 14.6932 3.8264 15.1404 3.9504V6.7204C14.9044 6.6956 14.4944 6.6832 13.9852 6.6832C12.3456 6.6832 11.712 7.3044 11.712 8.9192V10H14.9784L14.4172 13.056H11.712V19.9268C16.6636 19.3288 20.5004 15.1128 20.5004 10C20.5 4.4772 16.0228 0 10.5 0Z" fill="white"/>
+</svg>
+                      </span>
+        <span title="X">
+            <svg xmlns="http://www.w3.org/2000/svg" class="cursor-pointer hover:opacity-90" width="21" height="20" viewBox="0 0 21 20" fill="none">
+  <path d="M15.7721 1.58643H18.5833L12.4416 8.606L19.6668 18.1581H14.0095L9.57853 12.3648L4.50845 18.1581H1.69552L8.26469 10.6498L1.3335 1.58643H7.13442L11.1397 6.8817L15.7721 1.58643ZM14.7854 16.4754H16.3432L6.28799 3.1807H4.61638L14.7854 16.4754Z" fill="white"/>
+</svg>
+        </span>
+        <span title="Instagram">
+            <svg xmlns="http://www.w3.org/2000/svg" class="cursor-pointer hover:opacity-90" width="21" height="20" viewBox="0 0 21 20" fill="none">
+  <g clip-path="url(#clip0_3255_1066)">
+    <path d="M10.5 1.80078C13.1719 1.80078 13.4883 1.8125 14.5391 1.85937C15.5156 1.90234 16.043 2.06641 16.3945 2.20313C16.8594 2.38281 17.1953 2.60156 17.543 2.94922C17.8945 3.30078 18.1094 3.63281 18.2891 4.09766C18.4258 4.44922 18.5898 4.98047 18.6328 5.95312C18.6797 7.00781 18.6914 7.32422 18.6914 9.99219C18.6914 12.6641 18.6797 12.9805 18.6328 14.0313C18.5898 15.0078 18.4258 15.5352 18.2891 15.8867C18.1094 16.3516 17.8906 16.6875 17.543 17.0352C17.1914 17.3867 16.8594 17.6016 16.3945 17.7813C16.043 17.918 15.5117 18.082 14.5391 18.125C13.4844 18.1719 13.168 18.1836 10.5 18.1836C7.82813 18.1836 7.51172 18.1719 6.46094 18.125C5.48438 18.082 4.95703 17.918 4.60547 17.7813C4.14063 17.6016 3.80469 17.3828 3.45703 17.0352C3.10547 16.6836 2.89063 16.3516 2.71094 15.8867C2.57422 15.5352 2.41016 15.0039 2.36719 14.0313C2.32031 12.9766 2.30859 12.6602 2.30859 9.99219C2.30859 7.32031 2.32031 7.00391 2.36719 5.95312C2.41016 4.97656 2.57422 4.44922 2.71094 4.09766C2.89063 3.63281 3.10938 3.29688 3.45703 2.94922C3.80859 2.59766 4.14063 2.38281 4.60547 2.20313C4.95703 2.06641 5.48828 1.90234 6.46094 1.85937C7.51172 1.8125 7.82813 1.80078 10.5 1.80078ZM10.5 0C7.78516 0 7.44531 0.0117187 6.37891 0.0585938C5.31641 0.105469 4.58594 0.277344 3.95313 0.523438C3.29297 0.78125 2.73438 1.12109 2.17969 1.67969C1.62109 2.23438 1.28125 2.79297 1.02344 3.44922C0.777344 4.08594 0.605469 4.8125 0.558594 5.875C0.511719 6.94531 0.5 7.28516 0.5 10C0.5 12.7148 0.511719 13.0547 0.558594 14.1211C0.605469 15.1836 0.777344 15.9141 1.02344 16.5469C1.28125 17.207 1.62109 17.7656 2.17969 18.3203C2.73438 18.875 3.29297 19.2188 3.94922 19.4727C4.58594 19.7188 5.3125 19.8906 6.375 19.9375C7.44141 19.9844 7.78125 19.9961 10.4961 19.9961C13.2109 19.9961 13.5508 19.9844 14.6172 19.9375C15.6797 19.8906 16.4102 19.7188 17.043 19.4727C17.6992 19.2188 18.2578 18.875 18.8125 18.3203C19.3672 17.7656 19.7109 17.207 19.9648 16.5508C20.2109 15.9141 20.3828 15.1875 20.4297 14.125C20.4766 13.0586 20.4883 12.7188 20.4883 10.0039C20.4883 7.28906 20.4766 6.94922 20.4297 5.88281C20.3828 4.82031 20.2109 4.08984 19.9648 3.45703C19.7188 2.79297 19.3789 2.23438 18.8203 1.67969C18.2656 1.125 17.707 0.78125 17.0508 0.527344C16.4141 0.28125 15.6875 0.109375 14.625 0.0625C13.5547 0.0117188 13.2148 0 10.5 0Z" fill="white"/>
+    <path d="M10.5 4.86328C7.66406 4.86328 5.36328 7.16406 5.36328 10C5.36328 12.8359 7.66406 15.1367 10.5 15.1367C13.3359 15.1367 15.6367 12.8359 15.6367 10C15.6367 7.16406 13.3359 4.86328 10.5 4.86328ZM10.5 13.332C8.66016 13.332 7.16797 11.8398 7.16797 10C7.16797 8.16016 8.66016 6.66797 10.5 6.66797C12.3398 6.66797 13.832 8.16016 13.832 10C13.832 11.8398 12.3398 13.332 10.5 13.332Z" fill="white"/>
+    <path d="M17.0391 4.65991C17.0391 5.32398 16.5 5.85913 15.8398 5.85913C15.1758 5.85913 14.6406 5.32007 14.6406 4.65991C14.6406 3.99585 15.1797 3.46069 15.8398 3.46069C16.5 3.46069 17.0391 3.99976 17.0391 4.65991Z" fill="white"/>
+  </g>
+  <defs>
+    <clipPath id="clip0_3255_1066">
+      <rect width="20" height="20" fill="white" transform="translate(0.5)"/>
+    </clipPath>
+  </defs>
+</svg>
+        </span>
+                      
+          <span title="youtube">
+              <svg xmlns="http://www.w3.org/2000/svg" class="cursor-pointer hover:opacity-90" width="21" height="20" viewBox="0 0 21 20" fill="none">
+  <g clip-path="url(#clip0_3255_1070)">
+    <path d="M20.3008 6.00024C20.3008 6.00024 20.1055 4.62134 19.5039 4.01587C18.7422 3.21899 17.8906 3.21509 17.5 3.16821C14.7031 2.96509 10.5039 2.96509 10.5039 2.96509H10.4961C10.4961 2.96509 6.29688 2.96509 3.5 3.16821C3.10938 3.21509 2.25781 3.21899 1.49609 4.01587C0.894531 4.62134 0.703125 6.00024 0.703125 6.00024C0.703125 6.00024 0.5 7.62134 0.5 9.23853V10.7541C0.5 12.3713 0.699219 13.9924 0.699219 13.9924C0.699219 13.9924 0.894531 15.3713 1.49219 15.9768C2.25391 16.7737 3.25391 16.7463 3.69922 16.8323C5.30078 16.9846 10.5 17.0315 10.5 17.0315C10.5 17.0315 14.7031 17.0237 17.5 16.8245C17.8906 16.7776 18.7422 16.7737 19.5039 15.9768C20.1055 15.3713 20.3008 13.9924 20.3008 13.9924C20.3008 13.9924 20.5 12.3752 20.5 10.7541V9.23853C20.5 7.62134 20.3008 6.00024 20.3008 6.00024ZM8.43359 12.594V6.9729L13.8359 9.79321L8.43359 12.594Z" fill="white"/>
+  </g>
+  <defs>
+    <clipPath id="clip0_3255_1070">
+      <rect width="20" height="20" fill="white" transform="translate(0.5)"/>
+    </clipPath>
+  </defs>
+</svg>
+          </span>            
+                      
+                  </div>
+                  <div class="flex cursor-pointer hover:bg-black/30 mr-auto md:ml-auto gap-x-2 px-2.5 py-2 justify-center items-center text-white bg-black/20 rounded-2xl text-xs font-semibold whitespace-nowrap">
+                      <svg xmlns="http://www.w3.org/2000/svg"  class="opacity-80 w-5"  viewBox="0 0 27 18" fill="none">
+  <path opacity="0.8" d="M22.9113 7.97995C22.9113 7.97995 23.4062 1.30255 17.2894 0.541095C12.0456 0.0057117 10.4501 4.87839 10.4501 4.87839C10.4501 4.87839 8.87146 3.36007 6.7284 4.60039C4.8114 5.78419 5.14974 7.95169 5.14974 7.95169C5.14974 7.95169 0.891113 8.77882 0.891113 13.1207C0.986581 17.4565 5.51557 17.5 5.51557 17.5H14.1848L10.3661 13.6813H12.6573V9.09883H15.7123V13.6813H18.0035L14.1848 17.5H22.1789C22.1789 17.5 26.3948 17.5046 26.9867 13.3796C27.2685 8.86895 22.9113 7.97995 22.9113 7.97995Z" fill="white"/>
+</svg>Download APK
+                  </div>
+              </div>
+          </div>
+          </div>
+          <div class="border-t border-white/50 max-w-[1366px] mx-auto pt-6 mt-8 text-white md:text-center">
+              <p class="text-xs px-6 2xl:px-0">© This is the official website of Agriculture Department, Government of Maharashtra, India. All rights reserved.</p>
+          </div>
+      </div>
+      </div>
+      
+      
+      
+      
+   <script>
+       
+  document.addEventListener("DOMContentLoaded", () => {
+  const dropdownToggles = document.querySelectorAll(".dropdown-toggle");
+  const DESKTOP_BREAKPOINT = 1024;
+
+  function isDesktop() {
+    return window.innerWidth >= DESKTOP_BREAKPOINT;
+  }
+
+ 
+  // Assign click handlers ONLY when we're on a touch / small screen
+  function bindClicks() {
+    dropdownToggles.forEach((toggle) => {
+      // keep a reference so we can remove it later
+      if (!toggle._handler) {
+        toggle._handler = () => {
+          const menu = toggle.nextElementSibling;
+          document
+            .querySelectorAll(".dropdown-menu")
+            .forEach((m) => m.classList.add("hidden"));
+          menu.classList.toggle("hidden");
+        };
+      }
+      toggle.addEventListener("click", toggle._handler);
+    });
+  }
+
+  function unbindClicks() {
+    dropdownToggles.forEach((toggle) => {
+      if (toggle._handler) {
+        toggle.removeEventListener("click", toggle._handler);
+      }
+    });
+  }
+
+  // initial binding
+  if (isDesktop()) {
+    unbindClicks(); // hover will handle it
+  } else {
+    bindClicks();
+  }
+
+  // re‑evaluate on resize / orientation change
+  window.addEventListener("resize", () => {
+    if (isDesktop()) {
+      unbindClicks();
+    } else {
+      bindClicks();
+    }
+  });
+
+  if (isDesktop()) {
+    unbindClicks();
+} else {
+  bindClicks();
+}
+
+  
+
+  
+  /* ---------- hamburger menu ---------- */
+  const mobileMenuButton = document.querySelector(".mobile-menu-button");
+  const mobileMenu = document.querySelector(".navigation-menu");
+
+  mobileMenuButton?.addEventListener("click", () => {
+    mobileMenu?.classList.toggle("hidden");
+  });
+
+  /* ---------- clicking outside to close (mobile only) ---------- */
+  window.addEventListener("click", (e) => {
+    if (isDesktop()) return; // hover handles closing on desktop
+
+    // Close dropdowns
+    if (!e.target.closest(".dropdown-toggle")) {
+      document
+        .querySelectorAll(".dropdown-menu")
+        .forEach((m) => m.classList.add("hidden"));
+    }
+
+    // Close mobile menu if click is outside both menu and button
+    if (
+      mobileMenu &&
+      !mobileMenu.classList.contains("hidden") &&
+      !mobileMenu.contains(e.target) &&
+      !mobileMenuButton.contains(e.target)
+    ) {
+      mobileMenu.classList.add("hidden");
+    }
+  });
+});
+
+  
+  
+  
+  
+  let currentSlide = 0;
+  const slides = document.querySelectorAll('.fade-slide');
+  const dots = document.querySelectorAll('.dot');
+  let autoSlideInterval;
+
+  function showSlide(index) {
+    slides.forEach((slide, i) => {
+      slide.classList.toggle('active', i === index);
+    });
+    dots.forEach((dot, i) => {
+      dot.classList.toggle('bg-yellow-400', i === index);
+      dot.classList.toggle('bg-white', i !== index);
+    });
+    currentSlide = index;
+  }
+
+  function nextSlide() {
+    currentSlide = (currentSlide + 1) % slides.length;
+    showSlide(currentSlide);
+  }
+
+  function prevSlide() {
+    currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+    showSlide(currentSlide);
+  }
+
+  function goToSlide(index) {
+    showSlide(index);
+    resetAutoSlide();
+  }
+
+  function startAutoSlide() {
+    autoSlideInterval = setInterval(nextSlide, 4000);
+  }
+
+  function resetAutoSlide() {
+    clearInterval(autoSlideInterval);
+    startAutoSlide();
+  }
+
+  // Init
+  showSlide(currentSlide);
+  startAutoSlide();
+
+  
+  
+  
+  
+  // Gallery Carousal
+  const carouselInner = document.getElementById('carousel-inner');
+    const prevBtn = document.getElementById('prev');
+    const nextBtn = document.getElementById('next');
+
+    function scrollToNext() {
+      const maxScrollLeft = carouselInner.scrollWidth - carouselInner.clientWidth;
+      if (carouselInner.scrollLeft >= maxScrollLeft - 1) {
+        carouselInner.scrollTo({ left: 0, behavior: 'smooth' });
+      } else {
+        carouselInner.scrollBy({ left: 300, behavior: 'smooth' });
+      }
+    }
+
+    function scrollToPrev() {
+      if (carouselInner.scrollLeft <= 0) {
+        carouselInner.scrollTo({ left: carouselInner.scrollWidth, behavior: 'smooth' });
+      } else {
+        carouselInner.scrollBy({ left: -300, behavior: 'smooth' });
+      }
+    }
+
+    prevBtn.addEventListener('click', scrollToPrev);
+    nextBtn.addEventListener('click', scrollToNext);
+
+    let autoScroll = setInterval(scrollToNext, 4000);
+
+    carouselInner.addEventListener('mouseenter', () => clearInterval(autoScroll));
+    carouselInner.addEventListener('mouseleave', () => {
+      autoScroll = setInterval(scrollToNext, 4000);
+    });
+       
+    </script>   
+      
+  </body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,typography,aspect-ratio,line-clamp,container-queries"></script>
+
+  <script>
+    const heroBg = "<?= base_url('images/hero-bg.png') ?>";
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#009444',
+            secondary: '#FFCD1E',
+            lightGreen: '#96CA2D',
+            lightBrown: '#F8F6F1'
+          },
+          screens: {
+            xs: '360px',
+            '1xl': '1366px',
+            '3xl': '1920px'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ✅ Fixed header */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background-color: white;
+      box-shadow: 0 2px 4px rgb(0 0 0 / 0.1);
+    }
+
+    /* ✅ Reserve height for fixed header */
+    .header-spacer {
+      height: 120px; /* must match header height */
+    }
+
+    /* ✅ Fade slide styles */
+    .fade-slide {
+      opacity: 0;
+      position: absolute;
+      inset: 0;
+      transition: opacity 1s ease-in-out;
+      z-index: 0;
+    }
+    .fade-slide.active {
+      opacity: 1;
+      z-index: 10;
+    }
+
+    /* ✅ Google translate hide tweaks */
+    #google_translate_element {
+      position: fixed;
+      top: 10px;
+      right: 10px;
+      z-index: 9999;
+    }
+    .goog-logo-link, .goog-te-gadget span, .goog-te-gadget .goog-te-combo,
+    .goog-te-banner-frame.skiptranslate {
+      display: none !important;
+    }
+    .goog-te-gadget {
+      color: transparent !important;
+    }
+  </style>
+</head>
+
+<body class="h-screen">
+
+  <!-- ✅ Fixed Header -->
+  <header>
+    <div id="google_translate_element"></div>
+
+    <div class="w-full flex flex-col">
+      <div class="max-w-[1366px] mx-auto relative">
+        <!-- your header top row -->
+        <div class="flex items-start md:items-center justify-between py-4 px-6 2xl:px-0">
+          <div class="flex md:items-center gap-x-5">
+            <img alt="POCRA" class="w-14 md:w-20 flex-none" src="<?= base_url('images/pocra.png') ?>">
+            <div>
+              <p class="secondary-font text-primary font-bold text-lg md:text-2xl uppercase">
+                Nanaji Deshmukh Krishi Sanjivani Prakalp
+              </p>
+              <span class="text-xs md:text-sm">( Project of Government of Maharashtra in Partnership with the World Bank )</span>
+            </div>
+          </div>
+
+          <div class="flex flex-none gap-x-2.5">
+            <img class="w-12 h-12 md:w-16 md:h-16" src="<?= base_url('images/mudra.png') ?>" />
+            <img class="w-12 h-12 md:w-16 md:h-16" src="<?= base_url('images/krishi-vibhag.png') ?>" />
+          </div>
+        </div>
+      </div>
+
+      <!-- ✅ Nav Bar -->
+      <div class="bg-primary w-full h-10 border-b-2 border-black/10 px-6 2xl:px-0">
+        <div class="flex justify-between max-w-[1366px] mx-auto">
+          <nav class="text-white">
+            <!-- ✅ Put your nav menu here (unchanged) -->
+            <!-- ... including CONTACT dropdown -->
+          </nav>
+
+          <!-- ✅ Right side contact number -->
+          <div class="mt-2">
+            <a href="tel:022-22163352" class="flex items-center gap-x-2 text-sm text-white">
+              <svg xmlns="http://www.w3.org/2000/svg" width="23" height="22" viewBox="0 0 23 22" fill="none">
+                <rect x="1.5" y="0.75" width="20.5" height="20.5" rx="10.25" stroke="#FFCD1E" stroke-width="1.5"></rect>
+                <path d="M13.6584 11.9158L13.4272 12.0882C13.4272 12.0882 12.8778 12.4979 11.3781 11.3795C9.8785 10.2612 10.4279 9.85144 10.4279 9.85144L10.5735 9.74289C10.9321 9.47549 10.9659 9.04617 10.653 8.73276L10.0131 8.09163C9.62584 7.70372 8.87763 7.65247 8.43381 7.98344L7.63724 8.57748C7.41718 8.74159 7.26971 8.95432 7.2876 9.19032C7.33335 9.79407 7.69757 11.0931 9.72992 12.6087C11.8851 14.2159 13.9074 14.2798 14.7343 14.222C14.9959 14.2037 15.2234 14.1038 15.4067 13.9671L16.1276 13.4295C16.6143 13.0665 16.477 12.4444 15.8544 12.1905L14.8848 11.7952C14.476 11.6286 13.9779 11.6775 13.6584 11.9158Z" fill="#FFCD1E"></path>
+              </svg>
+              022-22163352
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ✅ Latest updates -->
+      <div class="w-full bg-secondary h-14 shadow-2xl">
+        <div class="max-w-[1336px] mx-auto">
+          <div class="flex items-center pt-3 px-6 2xl:px-0">
+            <span class="text-primary text-lg secondary-font font-bold mr-5 blink whitespace-nowrap">
+              Latest Updates
+            </span>
+            <marquee class="w-full">
+              <!-- your marquee links -->
+            </marquee>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ✅ Spacer so content doesn't overlap header -->
+  <div class="header-spacer"></div>
+
+  <!-- ✅ Main content -->
+  <main>
+    <!-- Your SLIDER goes here -->
+    <section class="relative">
+      <div class="slider-container">
+        <!-- slides -->
+        <button class="slider-prev absolute left-4 top-1/2 -translate-y-1/2">Prev</button>
+        <button class="slider-next absolute right-4 top-1/2 -translate-y-1/2">Next</button>
+      </div>
+    </section>
+
+    <!-- ✅ Contact Section -->
+    <div id="contactSection" class="hidden bg-green-900 text-white p-6">
+      <!-- Contact content -->
+    </div>
+  </main>
+
+  <!-- ✅ JS stays the same -->
+  <script>
+    const contactMenuBtn = document.getElementById("contactMenuBtn");
+    const contactDropdown = document.getElementById("contactDropdown");
+
+    contactMenuBtn?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      contactDropdown.classList.toggle("hidden");
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!contactMenuBtn?.contains(e.target) && !contactDropdown?.contains(e.target)) {
+        contactDropdown?.classList.add("hidden");
+      }
+    });
+
+    function showContactBelow() {
+      const contactSection = document.getElementById("contactSection");
+      contactSection.classList.remove("hidden");
+      contactDropdown?.classList.add("hidden");
+      window.scrollTo({
+        top: contactSection.offsetTop - 50,
+        behavior: "smooth"
+      });
+    }
+  </script>
+
+</body>
+</html>
+
+  <!-- JavaScript -->
+  <script>
+    const mainBtn = document.getElementById('mainDropdownBtn');
+    const mainDropdown = document.getElementById('mainDropdown');
+
+    const docToggle = document.getElementById('documentsToggle');
+    const docSubmenu = document.getElementById('documentsSubmenu');
+
+    // Toggle main dropdown
+    mainBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      mainDropdown.classList.toggle('hidden');
+      // Hide doc submenu if open
+      docSubmenu.classList.add('hidden');
+    });
+
+    // Toggle documents submenu
+    docToggle.addEventListener('click', (e) => {
+      e.stopPropagation(); // Prevent bubbling
+      docSubmenu.classList.toggle('hidden');
+    });
+
+    // Hide all on outside click
+    document.addEventListener('click', () => {
+      mainDropdown.classList.add('hidden');
+      docSubmenu.classList.add('hidden');
+    });
+  </script>
+
+
+</div>
+      <div class="w-full bg-primary relative py-12" style="background-image: url('<?php echo base_url('images/footer-bg.png')?>'); background-size: cover; background-position: bottom center">
+          
+          
+          <div class="max-w-[1336px] mx-auto ">
+              <div class="grid grid-cols-12 gap-x-0 lg:gap-x-10 xl:gap-x-20 px-6 2xl:px-0">
+             
+              <div class="flex gap-x-10 col-span-12 md:col-span-2 lg:col-span-4">
+                  <img class="w-20 h-20" src="<?php echo base_url('images/pocra.png');?>" title="POCRA" />
+                  <div class="hidden lg:block">
+                      <h2 class="capitalize font-semibold text-secondary mb-2">about us</h2>
+                  <p class="text-white">Sed finibus vel leo sed faucibus. Morbi commodo leo orci, in faucibus neque viverra eu. Sed ornare dolor justo, Morbi commodo leo orci, in faucibus </p>
+                  </div>
+              </div>
+              <div class="col-span-12 md:col-span-2 mt-5 md:mt-0">
+                  <h2 class="capitalize font-semibold text-secondary mb-2">Useful Links</h2>
+                  <ul class="text-white leading-[2]">
+                      <li class="capitalize"><a href="" class="hover:underline">About Us</a></li>
+                      <li class="capitalize"><a href="" class="hover:underline">Project Info</a></li>
+                      <li class="capitalize"><a href="" class="hover:underline">phase 1 Info</a></li>
+                      <li class="capitalize"><a href="" class="hover:underline">gallery</a></li>
+                      <li class="capitalize"><a href="" class="hover:underline">contact</a></li>
+                  </ul>
+              </div>
+              <div class="col-span-12 md:col-span-5 lg:col-span-4">
+                  <h2 class="capitalize font-semibold text-secondary mb-2">Get in touch</h2>
+                  <p class="text-white mb-2">Nanaji Deshmukh Krishi Sanjeevani Project (PoCRA),
+30 A/B, Arcade, World Trade Centre,
+Cuffe Parade,
+Mumbai 400005.</p>
+                  <ul class="flex gap-x-4 text-white leading-[2] mb-3">
+                      <li class="capitalize flex items-center gap-x-2">
+                        <a href="tel:02222163352" class="flex items-center gap-x-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="23" height="22" viewBox="0 0 23 22" fill="none">
+  <rect x="1.5" y="0.75" width="20.5" height="20.5" rx="10.25" stroke="#FFCD1E" stroke-width="1.5"/>
+  <path d="M13.6584 11.9158L13.4272 12.0882C13.4272 12.0882 12.8778 12.4979 11.3781 11.3795C9.8785 10.2612 10.4279 9.85144 10.4279 9.85144L10.5735 9.74289C10.9321 9.47549 10.9659 9.04617 10.653 8.73276L10.0131 8.09163C9.62584 7.70372 8.87763 7.65247 8.43381 7.98344L7.63724 8.57748C7.41718 8.74159 7.26971 8.95432 7.2876 9.19032C7.33335 9.79407 7.69757 11.0931 9.72992 12.6087C11.8851 14.2159 13.9074 14.2798 14.7343 14.222C14.9959 14.2037 15.2234 14.1038 15.4067 13.9671L16.1276 13.4295C16.6143 13.0665 16.477 12.4444 15.8544 12.1905L14.8848 11.7952C14.476 11.6286 13.9779 11.6775 13.6584 11.9158Z" fill="#FFCD1E"/>
+</svg>022-22163352
+</a>
+</li>
+                      <li class="capitalize "><span class="text-secondary">helpline</span> : 9355056066</li>
+                      
+                  </ul>
+                  <span class="block flex items-center gap-x-2 text-white">
+                     <a href="mailto:pmu@mahapocra.gov.in" class="flex items-center gap-x-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="23" height="18" viewBox="0 0 23 18" fill="none">
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M21.375 14.5C21.375 14.6396 21.3482 14.7716 21.3097 14.8974L15.1875 8.3125L21.375 3.5V14.5ZM3.19475 15.8379L9.39874 9.22687L11.75 11.0041L13.9995 9.21587L20.3053 15.8379C20.2069 15.8606 3.29306 15.8606 3.19475 15.8379ZM2.125 14.5V3.5L8.3125 8.3125L2.19031 14.8974C2.15181 14.7716 2.125 14.6396 2.125 14.5ZM20.6875 2.125L11.75 9L2.8125 2.125H20.6875ZM20 0.75H3.5C1.98131 0.75 0.75 1.98131 0.75 3.5V14.5C0.75 16.0187 1.98131 17.25 3.5 17.25H20C21.5187 17.25 22.75 16.0187 22.75 14.5V3.5C22.75 1.98131 21.5187 0.75 20 0.75Z" fill="#FFCD1E"/>
+</svg>pmu@mahapocra.gov.in</a></span>
+              </div>
+              
+              <div class="col-span-12 md:col-span-3 lg:col-span-2 flex flex-col gap-y-10 mt-5 md:mt-0">
+                  <div class="flex justify-start md:justify-end gap-x-5">
+             <img class="w-16 h-16" src="<?php echo base_url('images/mudra.png');?>">
+             <img class="w-16 h-16" src="<?php echo base_url('images/krishi-vibhag.png');?>">
+         </div>
+                  <div class="flex justify-start md:justify-end gap-x-5">
+                   <span title="Facebook">
+  <a href="https://www.facebook.com/PoCRAMaharashtra/" target="" title="" class="cursor-pointer hover:opacity-90">
+    <svg xmlns="http://www.w3.org/2000/svg" class="cursor-pointer hover:opacity-90" width="21" height="20" viewBox="0 0 21 20" fill="none">
+      <path d="M10.5 0C4.9772 0 0.5 4.4772 0.5 10C0.5 14.6896 3.7288 18.6248 8.0844 19.7056V13.056H6.0224V10H8.0844V8.6832C8.0844 5.2796 9.6248 
+      3.702 12.9664 3.702C13.6 3.702 14.6932 3.8264 15.1404 3.9504V6.7204C14.9044 6.6956 14.4944 6.6832 13.9852 6.6832C12.3456 6.6832 11.712 7.3044 
+      11.712 8.9192V10H14.9784L14.4172 13.056H11.712V19.9268C16.6636 19.3288 20.5004 15.1128 20.5004 10C20.5 4.4772 16.0228 0 10.5 0Z" fill="white"/>
+    </svg>
+  </a>
+</span>
+
+
+                     <span title="X">
+                     <a href="https://x.com/PoCRA_/status/1656882020872515584" target="_blank" title="X (formerly Twitter)" class="cursor-pointer hover:opacity-90">
+                     <svg xmlns="http://www.w3.org/2000/svg" class="cursor-pointer hover:opacity-90" width="21" height="20" viewBox="0 0 21 20" fill="none">
+                     <path d="M15.7721 1.58643H18.5833L12.4416 8.606L19.6668 18.1581H14.0095L9.57853 12.3648L4.50845 18.1581H1.69552L8.26469 10.6498L1.3335 
+                     1.58643H7.13442L11.1397 6.8817L15.7721 1.58643ZM14.7854 16.4754H16.3432L6.28799 3.1807H4.61638L14.7854 16.4754Z" fill="white"/>
+                     </svg>
+                     </a></span>
+
+
+                    <span title="Instagram">
+                    <a href="https://www.instagram.com/yourusername" target="_blank" title="Instagram" class="cursor-pointer hover:opacity-90">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="cursor-pointer hover:opacity-90" width="21" height="20" viewBox="0 0 21 20" fill="none">
+                    <g clip-path="url(#clip0_3255_1066)">
+                    <path d="M10.5 1.80078C13.1719 1.80078 13.4883 1.8125 14.5391 1.85937C15.5156 1.90234 16.043 2.06641 16.3945 2.20313C16.8594 2.38281 17.1953 2.60156 17.543 2.94922C17.8945 3.30078 18.1094 3.63281 18.2891 4.09766C18.4258 4.44922 18.5898 4.98047 18.6328 5.95312C18.6797 7.00781 18.6914 7.32422 18.6914 9.99219C18.6914 12.6641 18.6797 12.9805 18.6328 14.0313C18.5898 15.0078 18.4258 15.5352 18.2891 15.8867C18.1094 16.3516 17.8906 16.6875 17.543 17.0352C17.1914 17.3867 16.8594 17.6016 16.3945 17.7813C16.043 17.918 15.5117 18.082 14.5391 18.125C13.4844 18.1719 13.168 18.1836 10.5 18.1836C7.82813 18.1836 7.51172 18.1719 6.46094 18.125C5.48438 18.082 4.95703 17.918 4.60547 17.7813C4.14063 17.6016 3.80469 17.3828 3.45703 17.0352C3.10547 16.6836 2.89063 16.3516 2.71094 15.8867C2.57422 15.5352 2.41016 15.0039 2.36719 14.0313C2.32031 12.9766 2.30859 12.6602 2.30859 9.99219C2.30859 7.32031 2.32031 7.00391 2.36719 5.95312C2.41016 4.97656 2.57422 4.44922 2.71094 4.09766C2.89063 3.63281 3.10938 3.29688 3.45703 2.94922C3.80859 2.59766 4.14063 2.38281 4.60547 2.20313C4.95703 2.06641 5.48828 1.90234 6.46094 1.85937C7.51172 1.8125 7.82813 1.80078 10.5 1.80078ZM10.5 0C7.78516 0 7.44531 0.0117187 6.37891 0.0585938C5.31641 0.105469 4.58594 0.277344 3.95313 0.523438C3.29297 0.78125 2.73438 1.12109 2.17969 1.67969C1.62109 2.23438 1.28125 2.79297 1.02344 3.44922C0.777344 4.08594 0.605469 4.8125 0.558594 5.875C0.511719 6.94531 0.5 7.28516 0.5 10C0.5 12.7148 0.511719 13.0547 0.558594 14.1211C0.605469 15.1836 0.777344 15.9141 1.02344 16.5469C1.28125 17.207 1.62109 17.7656 2.17969 18.3203C2.73438 18.875 3.29297 19.2188 3.94922 19.4727C4.58594 19.7188 5.3125 19.8906 6.375 19.9375C7.44141 19.9844 7.78125 19.9961 10.4961 19.9961C13.2109 19.9961 13.5508 19.9844 14.6172 19.9375C15.6797 19.8906 16.4102 19.7188 17.043 19.4727C17.6992 19.2188 18.2578 18.875 18.8125 18.3203C19.3672 17.7656 19.7109 17.207 19.9648 16.5508C20.2109 15.9141 20.3828 15.1875 20.4297 14.125C20.4766 13.0586 20.4883 12.7188 20.4883 10.0039C20.4883 7.28906 20.4766 6.94922 20.4297 5.88281C20.3828 4.82031 20.2109 4.08984 19.9648 3.45703C19.7188 2.79297 19.3789 2.23438 18.8203 1.67969C18.2656 1.125 17.707 0.78125 17.0508 0.527344C16.4141 0.28125 15.6875 0.109375 14.625 0.0625C13.5547 0.0117188 13.2148 0 10.5 0Z" fill="white"/>
+                    <path d="M10.5 4.86328C7.66406 4.86328 5.36328 7.16406 5.36328 10C5.36328 12.8359 7.66406 15.1367 10.5 15.1367C13.3359 15.1367 15.6367 12.8359 15.6367 10C15.6367 7.16406 13.3359 4.86328 10.5 4.86328ZM10.5 13.332C8.66016 13.332 7.16797 11.8398 7.16797 10C7.16797 8.16016 8.66016 6.66797 10.5 6.66797C12.3398 6.66797 13.832 8.16016 13.832 10C13.832 11.8398 12.3398 13.332 10.5 13.332Z" fill="white"/>
+                    <path d="M17.0391 4.65991C17.0391 5.32398 16.5 5.85913 15.8398 5.85913C15.1758 5.85913 14.6406 5.32007 14.6406 4.65991C14.6406 3.99585 15.1797 3.46069 15.8398 3.46069C16.5 3.46069 17.0391 3.99976 17.0391 4.65991Z" fill="white"/>
+                    </g>
+                   <defs>
+                  <clipPath id="clip0_3255_1066">
+                  <rect width="20" height="20" fill="white" transform="translate(0.5)"/>
+                  </clipPath>
+                  </defs>
+                  </svg>
+                  </a> </span>
+                      
+               
+                  <span title="youtube">
+                  <a href="https://play.google.com/store/apps/details?id=in.gov.mahapocra.mahavistaarai&pcampaignid=web_share" target="_blank" title="Youtube" class="cursor-pointer hover:opacity-90">
+                 <svg xmlns="http://www.w3.org/2000/svg" class="cursor-pointer hover:opacity-90" width="21" height="20" viewBox="0 0 21 20" fill="none">
+                 <g clip-path="url(#clip0_3255_1070)">
+                 <path d="M20.3008 6.00024C20.3008 6.00024 20.1055 4.62134 19.5039 4.01587C18.7422 3.21899 17.8906 3.21509 17.5 3.16821C14.7031 2.96509 10.5039 2.96509 10.5039 2.96509H10.4961C10.4961 2.96509 6.29688 2.96509 3.5 3.16821C3.10938 3.21509 2.25781 3.21899 1.49609 4.01587C0.894531 4.62134 0.703125 6.00024 0.703125 6.00024C0.703125 6.00024 0.5 7.62134 0.5 9.23853V10.7541C0.5 12.3713 0.699219 13.9924 0.699219 13.9924C0.699219 13.9924 0.894531 15.3713 1.49219 15.9768C2.25391 16.7737 3.25391 16.7463 3.69922 16.8323C5.30078 16.9846 10.5 17.0315 10.5 17.0315C10.5 17.0315 14.7031 17.0237 17.5 16.8245C17.8906 16.7776 18.7422 16.7737 19.5039 15.9768C20.1055 15.3713 20.3008 13.9924 20.3008 13.9924C20.3008 13.9924 20.5 12.3752 20.5 10.7541V9.23853C20.5 7.62134 20.3008 6.00024 20.3008 6.00024ZM8.43359 12.594V6.9729L13.8359 9.79321L8.43359 12.594Z" fill="white"/>
+                </g>
+                <defs>
+               <clipPath id="clip0_3255_1070"> <rect width="20" height="20" fill="white" transform="translate(0.5)"/> </clipPath>
+              </defs>
+              </svg></span></div>
+
+
+                  <div class="flex cursor-pointer hover:bg-black/30 mr-auto md:ml-auto gap-x-2 px-2.5 py-2 justify-center items-center text-white bg-black/20 rounded-2xl text-xs font-semibold whitespace-nowrap">
+                      <svg xmlns="http://www.w3.org/2000/svg"  class="opacity-80 w-5"  viewBox="0 0 27 18" fill="none">
+  <path opacity="0.8" d="M22.9113 7.97995C22.9113 7.97995 23.4062 1.30255 17.2894 0.541095C12.0456 0.0057117 10.4501 4.87839 10.4501 4.87839C10.4501 4.87839 8.87146 3.36007 6.7284 4.60039C4.8114 5.78419 5.14974 7.95169 5.14974 7.95169C5.14974 7.95169 0.891113 8.77882 0.891113 13.1207C0.986581 17.4565 5.51557 17.5 5.51557 17.5H14.1848L10.3661 13.6813H12.6573V9.09883H15.7123V13.6813H18.0035L14.1848 17.5H22.1789C22.1789 17.5 26.3948 17.5046 26.9867 13.3796C27.2685 8.86895 22.9113 7.97995 22.9113 7.97995Z" fill="white"/>
+</svg>Download APK
+                  </div>
+              </div>
+          </div>
+          </div>
+          <div class="border-t border-white/50 max-w-[1366px] mx-auto pt-3 mt-4 text-white md:text-center">
+              <p class="text-xs px-6 2xl:px-0">© This is the official website of Agriculture Department, Government of Maharashtra, India. All rights reserved.</p>
+          </div>
+      </div>
+      </div>
+      
+     <script>
+       
+  document.addEventListener("DOMContentLoaded", () => {
+  const dropdownToggles = document.querySelectorAll(".dropdown-toggle");
+  const DESKTOP_BREAKPOINT = 1024;
+
+  function isDesktop() {
+    return window.innerWidth >= DESKTOP_BREAKPOINT;
+  }
+
+  // Assign click handlers ONLY when we're on a touch / small screen
+  function bindClicks() {
+    dropdownToggles.forEach((toggle) => {
+      // keep a reference so we can remove it later
+      if (!toggle._handler) {
+        toggle._handler = () => {
+          const menu = toggle.nextElementSibling;
+          document
+            .querySelectorAll(".dropdown-menu")
+            .forEach((m) => m.classList.add("hidden"));
+          menu.classList.toggle("hidden");
+        };
+      }
+      toggle.addEventListener("click", toggle._handler);
+    });
+  }
+
+  function unbindClicks() {
+    dropdownToggles.forEach((toggle) => {
+      if (toggle._handler) {
+        toggle.removeEventListener("click", toggle._handler);
+      }
+    });
+  }
+
+  // initial binding
+  if (isDesktop()) {
+    unbindClicks(); // hover will handle it
+  } else {
+    bindClicks();
+  }
+
+  // re‑evaluate on resize / orientation change
+  window.addEventListener("resize", () => {
+    if (isDesktop()) {
+      unbindClicks();
+    } else {
+      bindClicks();
+    }
+  });
+
+  /* ---------- hamburger menu ---------- */
+  const mobileMenuButton = document.querySelector(".mobile-menu-button");
+  const mobileMenu = document.querySelector(".navigation-menu");
+
+  mobileMenuButton?.addEventListener("click", () => {
+    mobileMenu?.classList.toggle("hidden");
+  });
+
+  /* ---------- clicking outside to close (mobile only) ---------- */
+  window.addEventListener("click", (e) => {
+    if (isDesktop()) return; // hover handles closing on desktop
+
+    // Close dropdowns
+    if (!e.target.closest(".dropdown-toggle")) {
+      document
+        .querySelectorAll(".dropdown-menu")
+        .forEach((m) => m.classList.add("hidden"));
+    }
+
+    // Close mobile menu if click is outside both menu and button
+    if (
+      mobileMenu &&
+      !mobileMenu.classList.contains("hidden") &&
+      !mobileMenu.contains(e.target) &&
+      !mobileMenuButton.contains(e.target)
+    ) {
+      mobileMenu.classList.add("hidden");
+    }
+  });
+});
+
+    let currentSlide = 0;
+  const slides = document.querySelectorAll('.fade-slide');
+  const dots = document.querySelectorAll('.dot');
+  let autoSlideInterval;
+
+  function showSlide(index) {
+    slides.forEach((slide, i) => {
+      slide.classList.toggle('active', i === index);
+    });
+    dots.forEach((dot, i) => {
+      dot.classList.toggle('bg-yellow-400', i === index);
+      dot.classList.toggle('bg-white', i !== index);
+    });
+    currentSlide = index;
+  }
+
+  function nextSlide() {
+    currentSlide = (currentSlide + 1) % slides.length;
+    showSlide(currentSlide);
+  }
+
+  function prevSlide() {
+    currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+    showSlide(currentSlide);
+  }
+
+  function goToSlide(index) {
+    showSlide(index);
+    resetAutoSlide();
+  }
+
+  function startAutoSlide() {
+    autoSlideInterval = setInterval(nextSlide, 4000);
+  }
+
+  function resetAutoSlide() {
+    clearInterval(autoSlideInterval);
+    startAutoSlide();
+  }
+
+  // Init
+  showSlide(currentSlide);
+  startAutoSlide();
+
+// Gallery Carousal
+    const carouselInner = document.getElementById('carousel-inner');
+    const prevBtn = document.getElementById('prev');
+    const nextBtn = document.getElementById('next');
+
+   function scrollToNext() {
+      const maxScrollLeft = carouselInner.scrollWidth - carouselInner.clientWidth;
+      if (carouselInner.scrollLeft >= maxScrollLeft - 1) {
+        carouselInner.scrollTo({ left: 0, behavior: 'smooth' });
+      } else {
+        carouselInner.scrollBy({ left: 300, behavior: 'smooth' });
+      }
+    }
+
+    function scrollToPrev() {
+      if (carouselInner.scrollLeft <= 0) {
+        carouselInner.scrollTo({ left: carouselInner.scrollWidth, behavior: 'smooth' });
+      } else {
+        carouselInner.scrollBy({ left: -300, behavior: 'smooth' });
+      }
+    }
+
+    prevBtn.addEventListener('click', scrollToPrev);
+    nextBtn.addEventListener('click', scrollToNext);
+
+    let autoScroll = setInterval(scrollToNext, 4000);
+
+    carouselInner.addEventListener('mouseenter', () => clearInterval(autoScroll));
+    carouselInner.addEventListener('mouseleave', () => {
+    autoScroll = setInterval(scrollToNext, 4000);
+    });
+       
+    </script>  
+    
+    
+    <script type="text/javascript">
+    function googleTranslateElementInit() {
+    new google.translate.TranslateElement({
+        pageLanguage: 'en',
+        includedLanguages: 'en,mr', // English & Marathi
+        layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+      }, 'google_translate_element');
+    }
+   
+  </script>
+  <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+  <script type="text/javascript">
+  function googleTranslateElementInit() {
+  new google.translate.TranslateElement
+  }
+</body>
+</html>
