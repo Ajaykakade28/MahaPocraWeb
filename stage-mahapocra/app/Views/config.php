@@ -1,8 +1,7 @@
 <?php
 $db_host = "localhost";
-$db_name = "user_information"; // ✅ Replace with your DB name
-$db_user = "root";
-$db_pass = ""; // ✅ Set this to your actual password if there is one
+$db_name = "user_information"; 
+$db_pass = ""; 
 
 try {
  $dsn = "mysql:host=localhost;dbname=your_db;charset=utf8";

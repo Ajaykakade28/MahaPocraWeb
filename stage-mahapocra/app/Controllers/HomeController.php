@@ -53,7 +53,14 @@ class HomeController extends BaseController
     {
         return view('coming_soon');
     }
- 
+
+   
+     public function coming_soon1()
+    {
+        return view('coming_soon1');
+    }
+
+    
    
      public function government_resolutions()
     {

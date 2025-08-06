@@ -108,6 +108,28 @@
   </head>
     
   <body class="h-screen">
+    <div>
+      <?php
+      if (isset($_POST['Create'])){
+        $name = $_POST['name'];
+        $subject = $_POST['subject'];
+        $comments = $_POST['comments'];
+
+        $sql = "INSERT INTO users(name,subject,comments) VALUES (?,?,?)";
+        $stmtinsert = $db->prepare($sql);
+        $result = $stmtinsert->execute([$name, $subject, $comments]);
+
+        if ($result) {
+          echo 'Successfully Saved.';
+
+        } else {
+          echo 'There were errors while saving the data';
+        }
+        
+
+      }
+      ?>
+    </div>
 
  
    <div class="w-full flex h-full flex-col justify-between">
@@ -384,7 +406,8 @@
                       <div class="shadow-xl md:w-[400px] xl:w-1/3 sm:top-[-53px] relative bg-white rounded-xl p-8">
                           <h2 class="text-xl font-semibold border-b mb-5 pb-2">Contact Us</h2>
                       <div class="grid grid-cols-1">
-                                <form action="<?= base_url('contact/submit') ?>" method="POST">
+                                <form action="contact.php" method="POST">
+                                   
                           <div>
     <label class="block w-full montserratFont font-medium text-gray-700 text-sm">
         Name 
@@ -422,9 +445,7 @@
 </button>
   </form>
 
-  <?php if (session()->getFlashdata('success')): ?>
-  <p class="text-green-600 mt-4"><?= session()->getFlashdata('success') ?></p>
-<?php endif; ?>
+
              
                    
                           

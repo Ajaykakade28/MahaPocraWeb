@@ -9,12 +9,6 @@ $routes->get('/', 'HomeController::index');
 
 $routes->get('/home','HomeController::home');
 
-
-
-
-
-
-
 $routes->get('/document_phase1', 'HomeController::document_phase1');
 
 $routes->get('/document', 'HomeController::document');
@@ -47,7 +41,7 @@ $routes->get('/faqs','HomeController::faqs');
 
 $routes->get('/coming_soon','HomeController::coming_soon');
 
-
+$routes->get('/coming_soon1','HomeController::coming_soon1');
 
 
 

@@ -101,26 +101,81 @@
           
           
       </style>
+      <style>
+  .goog-te-banner-frame.skiptranslate {
+    display: none !important;
+  }
+
+  body {
+    top: 0px !important;
+  }
+</style>
       
       
       
       
   </head>
-   <div id="google_translate_element"></div>
+  <!-- Must still include the Google Translate element -->
+<div id="google_translate_element" style="display: none;"></div>
 
-  <script type="text/javascript">
-    function googleTranslateElementInit() {
-      new google.translate.TranslateElement({
-        pageLanguage: 'en',
-        includedLanguages: 'mr',
-        layout: google.translate.TranslateElement.InlineLayout.SIMPLE
-      }, 'google_translate_element');
+<!-- Google Translate Script -->
+<script type="text/javascript">
+  function googleTranslateElementInit() {
+    new google.translate.TranslateElement({
+      pageLanguage: 'en',
+      includedLanguages: 'mr',
+      layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+    }, 'google_translate_element');
+  }
+</script>
+<script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+  
+
+<!-- Load Google Translate API -->
+<script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+
+
+<script>
+  // Set the translation cookie and reload the page
+  function translateToMarathi() {
+    document.cookie = 'googtrans=/en/mr; path=/';
+    document.cookie = 'googtrans=/en/mr; domain=' + window.location.hostname + '; path=/';
+    location.reload(); // Required to apply the translation
+  }
+
+  // Bind the click only to the SVG
+  document.addEventListener('DOMContentLoaded', function () {
+    const svgButton = document.getElementById('translateToMarathi');
+    if (svgButton) {
+      svgButton.addEventListener('click', translateToMarathi);
     }
-  </script>
+  });
+</script>
 
-  <script type="text/javascript" 
-          src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit">
-  </script>
+
+<style>
+  /* Hide Google Translate Banner & Frame */
+  .goog-te-banner-frame.skiptranslate,
+  .goog-te-gadget-icon,
+  .goog-te-balloon-frame,
+  #goog-gt-tt,
+  .goog-logo-link,
+  .goog-te-menu-value span {
+    display: none !important;
+  }
+
+  body {
+    top: 0px !important;
+  }
+
+  /* Hide dropdown if you don’t want any select visible */
+  .goog-te-combo {
+    display: none !important;
+  }
+</style>
+
     
   <body class="h-screen">
    <div class="w-full flex h-full flex-col justify-between">
@@ -341,20 +396,25 @@
   </div>
 </nav>
               
-              <div class="flex gap-x-4 cursor-pointer group">
-                  <div class="flex items-center text-white text-sm gap-x-2 mt-2">
-                  
-                      
-                      
-                      <svg class="w-7" viewBox="0 0 24 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<div class="flex gap-x-4 cursor-pointer group" onclick="translateToMarathi()">
+  <div class="flex items-center text-white text-sm gap-x-2 mt-2">
+    <svg id="translateToMarathi" class="w-7 cursor-pointer" 
+     viewBox="0 0 24 20" fill="none" xmlns="http://www.w3.org/2000/svg">
 <rect x="0.5" y="0.5" width="23" height="19" rx="4.5" stroke="white" stroke-opacity="0.5"/>
 <path d="M18.327 14.2307H14.3894L13.6641 16.2383H12.4207L15.6847 7.26228H17.0447L20.2957 16.2383H19.0523L18.327 14.2307ZM17.9902 13.2722L16.3582 8.71295L14.7262 13.2722H17.9902Z" fill="white" fill-opacity="0.5"/>
 <path d="M14.1982 3.41524V4.3219H12.4885V13H11.4135V8.76457L9.367 8.75162C9.52243 9.08838 9.60014 9.44241 9.60014 9.81371C9.60014 10.5736 9.35837 11.1823 8.87481 11.64C8.39989 12.089 7.76522 12.3135 6.97081 12.3135C6.41817 12.3135 5.92167 12.2056 5.48129 11.9897C5.04954 11.7652 4.70846 11.4543 4.45805 11.0571C4.21627 10.6599 4.09538 10.2023 4.09538 9.68419H5.10567C5.10567 10.1764 5.26973 10.5822 5.59786 10.9017C5.93462 11.2212 6.36637 11.381 6.8931 11.381C7.41119 11.381 7.82567 11.2298 8.13652 10.9276C8.44738 10.6168 8.60281 10.2152 8.60281 9.72305C8.60281 9.35175 8.50351 9.02794 8.30491 8.75162H8.26605L8.2531 8.6739C7.9336 8.2767 7.44573 8.07809 6.78948 8.07809H6.28433V7.19733H6.78948C7.31621 7.19733 7.72637 7.05486 8.01995 6.7699C8.31354 6.47632 8.46033 6.13524 8.46033 5.74667C8.46033 5.28038 8.30922 4.90908 8.007 4.63276C7.70478 4.35644 7.32484 4.21829 6.86719 4.21829C6.39227 4.21829 5.99506 4.35644 5.67557 4.63276C5.35608 4.90044 5.19633 5.25879 5.19633 5.70781H4.18605C4.18605 4.97384 4.43646 4.39098 4.93729 3.95924C5.43811 3.51886 6.08141 3.29867 6.86719 3.29867C7.62706 3.29867 8.24446 3.51022 8.71938 3.93333C9.1943 4.34781 9.43176 4.90476 9.43176 5.60419C9.43176 6.10502 9.2936 6.53244 9.01729 6.88648C8.7496 7.23187 8.36103 7.46933 7.85157 7.59886V7.62476C8.09335 7.6593 8.32649 7.74133 8.551 7.87086H11.4135V3.41524H14.1982Z" fill="white" fill-opacity="0.5"/>
+
 </svg>
-                      
-                      
+    <span class="group-hover:opacity-90">Marathi</span>
+  </div>
+</div>
+
+
+
+              <!-- <div class="flex gap-x-4 cursor-pointer group">
+                  <div class="flex items-center text-white text-sm gap-x-2 mt-2">
                       <span class="group-hover:opacity-90">Marathi</span>
-              </div>
+              </div> -->
               <div class="mt-2">
                   <a href="tel:022-22163352" class="capitalize flex items-center gap-x-2 text -sm text-white">
                   <span class="capitalize flex items-center gap-x-2 text-sm text-white whitespace-nowrap"><svg xmlns="http://www.w3.org/2000/svg" width="23" height="22" viewBox="0 0 23 22" fill="none">

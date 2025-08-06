@@ -108,21 +108,7 @@
       
       
   </head>
-   <div id="google_translate_element"></div>
-
-  <script type="text/javascript">
-    function googleTranslateElementInit() {
-      new google.translate.TranslateElement({
-        pageLanguage: 'en',
-        includedLanguages: 'mr',
-        layout: google.translate.TranslateElement.InlineLayout.SIMPLE
-      }, 'google_translate_element');
-    }
-  </script>
-
-  <script type="text/javascript" 
-          src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit">
-  </script>
+ 
     
   <body class="h-screen">
    <div class="w-full flex h-full flex-col justify-between">
@@ -195,11 +181,11 @@
               <a href=<?php echo base_url('/about_us');?> class="w-full flex items-center justify-between px-4 py-2 text-white hover:opacity-90 text-sm ">
                 About NDKSP
 </a>
-              <a href="<?php echo base_url('/coming_soon');?>" class="w-full flex items-center justify-between px-4 py-2 text-white hover:opacity-90 text-sm ">
-                Project structure
+              <a href="<?php echo base_url('/coming_soon1');?>" class="w-full flex items-center justify-between px-4 py-2 text-white hover:opacity-90 text-sm ">
+                Project Structure
 </a>
               <a href="<?php echo base_url('/project_steering_committee');?>" class="w-full flex items-center justify-between px-4 py-2 text-white hover:opacity-90 text-sm ">
-                Project steering committee
+                Project Steering Committee
 </a>
             </div>
           </div>
@@ -217,7 +203,7 @@
           </button>
 
           <div class="submenu bg-black/10 max-h-0 overflow-hidden transition-all duration-300 ease-in-out lg:max-h-0 lg:overflow-hidden lg:absolute z-20 lg:left-0 lg:top-[24px] lg:bg-black lg:shadow-lg w-full lg:w-64">
-            <a href="https://mahapocra.gov.in/home/phase_one_documents" class="block px-4 py-2 text-white hover:opacity-90 text-sm">Project Dashboard</a>
+            <a href="<?php echo base_url('/coming_soon1');?>" class="block px-4 py-2 text-white hover:opacity-90 text-sm">Project Dashboard</a>
             <a href="https://gis.mahapocra.gov.in/" class="block px-4 py-2 text-white hover:opacity-90 text-sm">GIS Dashboard</a>
 
             <!-- Nested -->
@@ -259,7 +245,7 @@
               <a href="<?php echo base_url('/applications');?>" class="w-full flex items-center justify-between px-4 py-2 text-white hover:opacity-90 text-sm ">
                 Applications
 </a>
-              <a href="<?php echo base_url('/coming_soon');?>" class="w-full flex items-center justify-between px-4 py-2 text-white hover:opacity-90 text-sm submenu-toggle">
+              <a href="<?php echo base_url('/coming_soon1');?>" class="w-full flex items-center justify-between px-4 py-2 text-white hover:opacity-90 text-sm submenu-toggle">
                 Project Dashboard
 </a>
     

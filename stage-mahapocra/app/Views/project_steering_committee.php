@@ -181,10 +181,10 @@
                 About NDKSP
 </a>
               <button class="w-full flex items-center justify-between px-4 py-2 text-white hover:opacity-90 text-sm ">
-                Project structure
+                Project Structure
               </button>
               <button class="w-full flex items-center justify-between px-4 py-2 text-white hover:opacity-90 text-sm ">
-                Project steering committee
+                Project Steering Committee
               </button>
             </div>
           </div>
@@ -361,7 +361,7 @@
                 <ul class="flex gap-x-2 mb-4 border-b border-dashed border-black/20  pb-2 mx-6 2xl:mx-0">
                      
                      <li class="flex gap-x-2">
-                          <a href="" class="flex items-center hover:text-white text-white text-xs">
+                          <a href="https://stage.mahapocra.gov.in/" class="flex items-center hover:text-white text-white text-xs">
                           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" class="text-black/60 w-3 h-3 hover:opacity-90"><path fill-rule="evenodd" d="M9.293 2.293a1 1 0 011.414 0l7 7A1 1 0 0117 11h-1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-3a1 1 0 00-1-1H9a1 1 0 00-1 1v3a1 1 0 01-1 1H5a1 1 0 01-1-1v-6H3a1 1 0 01-.707-1.707l7-7z" clip-rule="evenodd"></path></svg> 
 
                           </a>
@@ -389,7 +389,7 @@
                       </li>
                      
                      <li class="text-black/60 text-xs">
-                          Project steering committee
+                          Project Steering Committee
                       
                       </li>
                     
@@ -399,7 +399,7 @@
               
                  
              <div class="px-6 2xl:px-0">
-                 <h2 class="text-black/50 text-3xl font-semibold">Project steering committee</h2>
+                 <h2 class="text-black/50 text-3xl font-semibold">Project Steering Committee</h2>
              
              </div>
                   

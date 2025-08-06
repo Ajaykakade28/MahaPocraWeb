@@ -412,7 +412,7 @@
           
           <div class="w-full bg-white pt-14 pb-20">
               <div class="max-w-[1336px] mx-auto px-6 2xl:px-0">
-                 <h2 class="font-semibold text-gray-500 text-xl inline-block mb-5">For project staff</h2>
+                 <h2 class="font-semibold text-gray-500 text-xl inline-block mb-5">For Project Staff</h2>
                   
                   <div class="w-full shadow-md overflow-auto">
                      <table class="text-sm border w-full border-gray-400 border-collapse text-gray-500">
@@ -450,7 +450,7 @@
                          </tr>
                          <tr class="border-b border-gray-300">
                              <td class="border border-gray-300 p-2.5 text-center">2</td>
-                             <td class="border border-gray-300 p-2.5 text-left">MLP</td>
+                             <td class="border border-gray-300 p-2.5 text-left">Micro-level planning (MLP)</td>
                              <td class="border border-gray-300 p-2.5 text-left">MLP is Micro Level Planning used by POCRA for getting the statistics of a village</td>
                              <td class="border border-gray-300 p-2.5 text-center">
                              <span class="flex items-center gap-x-2">
@@ -532,7 +532,7 @@
                         </tbody>
                         </table>
                         </div>
-                         <h2 class="font-semibold text-gray-500 text-xl inline-block mb-5 mt-10">For farmers</h2>
+                         <h2 class="font-semibold text-gray-500 text-xl inline-block mb-5 mt-10">For Farmers</h2>
                   
                   <div class="w-full shadow-md overflow-auto">
                      <table class="text-sm border w-full border-gray-400 border-collapse text-gray-500">
